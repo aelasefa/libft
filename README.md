@@ -1,35 +1,44 @@
-# libft
+# Libft
 
-`libft` is a custom C library that implements various standard C library functions, data structures, and utilities. It aims to provide essential functionality that can be reused in other projects, particularly in the context of C programming courses or projects where custom implementations of standard functions are required.
+A 1337 / 42 Network C project: a reusable static library implementing selected libc-style functions and additional string, file-descriptor and linked-list utilities.
 
-## Table of Contents
+## Contents
 
-- [Description](#description)
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Functions Implemented](#functions-implemented)
-- [License](#license)
+- Character checks and conversions: `ft_isalpha`, `ft_isdigit`, `ft_isalnum`, `ft_isascii`, `ft_isprint`, `ft_toupper`, `ft_tolower`.
+- Memory: `ft_memset`, `ft_bzero`, `ft_memcpy`, `ft_memmove`, `ft_memchr`, `ft_memcmp`, `ft_calloc`.
+- Strings: `ft_strlen`, `ft_strlcpy`, `ft_strlcat`, `ft_strchr`, `ft_strrchr`, `ft_strncmp`, `ft_strnstr`, `ft_strdup`, `ft_substr`, `ft_strjoin`, `ft_strtrim`, `ft_split`, `ft_strmapi`, `ft_striteri`.
+- Numeric conversions: `ft_atoi`, `ft_itoa`.
+- Output to a file descriptor: `ft_putchar_fd`, `ft_putstr_fd`, `ft_putendl_fd`, `ft_putnbr_fd`.
+- Bonus: singly linked-list helpers (`ft_lstnew`, `ft_lstadd_front`, `ft_lstadd_back`, `ft_lstsize`, `ft_lstlast`, `ft_lstdelone`, `ft_lstclear`, `ft_lstiter`, `ft_lstmap`).
 
-## Description
+## Build and use
 
-The goal of `libft` is to provide implementations for common C functions such as string manipulation, memory management, and more. It is a useful library for low-level C programming and is commonly used in projects that require manual handling of memory, strings, and data structures.
+Requires a C compiler, GNU-compatible make and ar.
 
-This library is often used in coding bootcamps, C courses, and personal projects, offering reusable building blocks for larger applications.
+```sh
+git clone https://github.com/aelasefa/libft.git
+cd libft
+make
+make bonus  # optional linked-list functions
+```
 
-## Features
+Include `libft.h` in your program and link the resulting `libft.a`:
 
-- **String Manipulation**: Functions like `ft_strlen`, `ft_strcpy`, `ft_strcat`, etc.
-- **Memory Management**: Functions like `ft_memset`, `ft_memcpy`, `ft_memmove`, etc.
-- **Utilities**: Implementations for functions such as `ft_isdigit`, `ft_isalpha`, `ft_tolower`, etc.
-- **Data Structures**: (If applicable) Linked list functions, stack/queue utilities, etc.
-- **Error Handling**: Safe memory allocation with functions like `ft_malloc` (if implemented).
+```c
+#include "libft.h"
 
-## Installation
+int main(void)
+{
+    ft_putendl_fd("Hello from Libft", 1);
+    return (0);
+}
+```
 
-To get started with `libft`, follow these steps:
+Save the example as `example.c` and run:
 
-1. Clone the repository:
+```sh
+cc -Wall -Wextra -Werror example.c libft.a -o example
+./example
+```
 
-   ```bash
-   git clone https://github.com/aelasefa/libft.git
+The build enables `-Wall -Wextra -Werror`. Use `make clean` to remove object files or `make fclean` to remove the library as well.
